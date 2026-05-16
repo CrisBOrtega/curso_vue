@@ -1,38 +1,71 @@
-# vuejs-curso
+# Explicación del Código Vue.js (Composition API)
 
-This template should help get you started developing with Vue 3 in Vite.
+Este archivo proporciona una explicación detallada del código JavaScript que utiliza el framework **Vue.js** (versión 3) con la sintaxis de la **Composition API** (el enfoque moderno de Vue).
 
-## Recommended IDE Setup
+---
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+## Código Analizado
 
-## Recommended Browser Setup
+```javascript
+//console.log(Vue)
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+const { createApp, ref } = Vue;
 
-## Customize configuration
+const app = createApp({
+    template:`
+        <h1>{{ message }}</h1>
+        <h1>{{ author }}</h1>
+        <p>Desde appjs</p>  
+    `,
+    //se ejecutara tan pronto cargue el documento
+    setup(){
+        let message = ref("soy shaman")
+        let author =  ref("Bruce Wayne")
+        setTimeout(()=>{
+            message.value = 'siy goku';
+            author.value = 'Akira toriyama';
+            console.log("ejecutando")
+        },5000)
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+        return {
+            message,
+            author,
+        }
 
-## Project Setup
+    }
+})
 
-```sh
-npm install
+app.mount('#app')
 ```
 
-### Compile and Hot-Reload for Development
+**createApp:** Es la función global de Vue encargada de inicializar y crear una nueva instancia de la aplicación.
 
-```sh
-npm run dev
+**ref:** Es una función fundamental de la Composition API de Vue. Se utiliza para declarar variables reactivas. Cuando el valor de una variable envuelta en un ref cambia, Vue detecta automáticamente el cambio y actualiza la interfaz de usuario (DOM) en tiempo real
+
+## Creación de la Aplicación y Plantilla (template)
+
+```javascript
+const app = createApp({
+template:`
+        <h1>{{ message }}</h1>
+        <h1>{{ author }}</h1>
+        <p>Desde appjs</p>  
+    `,
 ```
 
-### Compile and Minify for Production
+- Se invoca a `createApp` pasando un objeto de configuración.
+- La propiedad `template` define la estructura HTML que se va a renderizar.
+- Se utiliza la sintaxis de doble llave `{{ }}` (interpolación o Mustache) para vincular dinámicamente los valores de las variables message y author dentro del HTML.
 
-```sh
-npm run build
+## La Función setup()
+
+```JavaScript
+   setup(){
+        let message = ref("soy shaman")
+        let author =  ref("Bruce Wayne")
 ```
+- **setup()** es el punto de entrada principal para el uso de la Composition API en Vue 3. Se ejecuta de forma síncrona antes de que el componente sea montado.
+
+- Aquí se inicializan dos referencias reactivas con sus valores por defecto:
+     * `message` inicia con el texto "soy shaman".
+     * `author` inicia con el texto "Bruce Wayne".
